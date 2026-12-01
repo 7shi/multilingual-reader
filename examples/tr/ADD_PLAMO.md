@@ -81,7 +81,7 @@ Add, as facts and without scores, the line-alignment breaks found in 3.1 and the
 ### 3.5 Updating `plamo/README.md`
 
 - Run `make sync-plamo` in `examples/tr/`: it rewrites plamo/'s two tables in [plamo/README.md](plamo/README.md) (the stats per model and the scores per language), and leaves the main comparison, which the plamo/ models are not part of, untouched.
-- Write the model's Notes in the stats table by hand, comparing it only with the other plamo/ models, on PLaMo's languages (e.g. Wilcoxon signed-rank against the neighbouring sizes, or a general model against the largest PLaMo). For a general model, also compare it with its onde/ counterpart on the corpus languages they share, which is the method's own effect.
-- Update the text around the tables, such as the comparison between sizes and the line-alignment breaks, if the model changes them.
+- Write the model's Notes in the stats table by hand, with only what the table does not show: how it keeps its place or loses it (the breaks from 3.1, text left in another language or script), and, for a general model, how it compares with its onde/ counterpart on the corpus languages they share, which is the method's own effect. Don't write comparisons with the other models in the table (languages above, Wilcoxon p-values); those are left to the table, as plamo/README.md states above it.
+- The text below the tables reviews PLaMo's sizes only. For a PLaMo size, update the comparison between sizes and the line-alignment breaks if the model changes them; for a general model, add no paragraph, since its row is all that describes it.
 - Run `make compare-plamo` in `examples/tr/` to regenerate plamo/'s chart (`PLAMO.svg` and `compare/PLAMO.png`) without touching the main chart (`MODELS.svg`).
 - Don't add the model to [README.md](README.md)'s model table, its comparison or its discussion.
