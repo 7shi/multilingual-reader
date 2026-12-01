@@ -8,12 +8,12 @@ Target languages: PLaMo 3 Translate's, set in [common.mk](../common.mk), the sam
 
 `make` runs translation, evaluation, aggregation, and the trend column in one batch. Translations go to `tr/`, Jev's evaluations to `jev.jsonl`, scores to `SCORES-jev.txt`, and the trend column to `TREND-jev.jsonl`.
 
-- Translation model: ornith-1.5-35b-a3b-q4_k_m (Ornith 1.5 35B-A3B, MoE, Q4_K_M, run with Strata), its context set to 131,072 tokens, more than PLaMo's 32,768 that the whole text and its translation need in one request
+- Translation model: ornith-1.5-35b-a3b-q4_k_m (Ornith AI's Ornith 1.5 35B-A3B, about 35B total and 3B active per token, MoE on Qwen's `qwen3_5_moe` architecture, Q4_K_M, run with Strata), its context set to 131,072 tokens, more than PLaMo's 32,768 that the whole text and its translation need in one request
 - Evaluation model: jev-1.14.0
 - Trend column: written by qwen3.6 from Jev's scores
 - Settings: the whole text in one request per language (`trtools whole`), no CoT (`--no-think`) and the server's default temperature, as in onde/, the target language's whole column of `../../terms/onde-en.tsv` as the glossary
 
-It is a smaller size of the model in [onde/ornith-1.5/](../../onde/ornith-1.5/) (122B-A10B), so it has no line-by-line counterpart there. Unlike the line-by-line translation in [onde/](../../onde/) (`trtools translate`, with summary and glossary messages), the model gets what PLaMo 3 Translate's template variables carry and nothing more: a system message naming the source and target languages, with the glossary, and the source text alone as the user message. It is not asked to keep the lines.
+It is a smaller size of the model in [onde/ornith-1.5/](../../onde/ornith-1.5/) (122B-A10B), so it has no line-by-line counterpart there. Its model card ([ornith-ai/Ornith-1.5-35B-A3B](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B)) presents it as a model for tool calling and agentic coding, with no list of human languages; it opens each answer with a `<think>` block by default, which `--no-think` turns off here. The card does not name its base model, saying only that Ornith 1.0 was built on Qwen3.5 and Gemma 4 and comparing it with Qwen3.6-35B-A3B, which has the same size and is run under the same conditions in [qwen3.6-35b](../qwen3.6-35b/). Unlike the line-by-line translation in [onde/](../../onde/) (`trtools translate`, with summary and glossary messages), the model gets what PLaMo 3 Translate's template variables carry and nothing more: a system message naming the source and target languages, with the glossary, and the source text alone as the user message. It is not asked to keep the lines.
 
 The term TSV's columns for the seven languages outside the corpus were translated by gpt-6-luna and proofread, where the other columns were translated by gemma4-31b.
 
