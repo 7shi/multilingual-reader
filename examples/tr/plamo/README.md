@@ -17,6 +17,7 @@ PLaMo's languages differ from the corpus's, and the one-request method differs f
 - [ornith-1.5-35b](ornith-1.5-35b/) (Ornith 1.5 35B-A3B Q4_K_M, MoE, Strata, `trtools whole`; no line-by-line counterpart in onde/, which has the 122B-A10B as [onde/ornith-1.5](../onde/ornith-1.5/))
 - [qwen3.6-35b](qwen3.6-35b/) (Qwen3.6 35B-A3B UD-Q4_K_XL, MoE, Strata, `trtools whole`; its line-by-line counterpart is [onde/qwen3.6](../onde/qwen3.6/), Q4_K_M on Ollama)
 - [inkling-2-mini](inkling-2-mini/) (Inkling 2 Mini 26B-A3.4B SQ-20, MoE, Strata, `trtools whole`; no line-by-line counterpart in onde/)
+- [qwen4-35b](qwen4-35b/) (Qwen4 35B-A3B, MoE, Ollama, `trtools whole`; no line-by-line counterpart in onde/)
 - [gemma4-e2b](gemma4-e2b/) (Gemma 4 E2B, Ollama, `trtools whole`; its line-by-line counterpart is [onde/gemma4-e2b](../onde/gemma4-e2b/))
 - [gemma4-e4b](gemma4-e4b/) (Gemma 4 E4B, Ollama, `trtools whole`; its line-by-line counterpart is [onde/gemma4-e4b](../onde/gemma4-e4b/))
 - [gemma4-12b](gemma4-12b/) (Gemma 4 12B, Ollama, `trtools whole`; its line-by-line counterpart is [onde/gemma4-12b](../onde/gemma4-12b/))
@@ -49,6 +50,7 @@ Mean and standard deviation are computed from each model's `SCORES-jev.txt` by `
 | gemma4-e2b | 68.12 | 70.40 | 15.36 | A general model given the same request, for reference against PLaMo's small sizes. French and Spanish reach high quality, but 13 languages fall below 60, Basque, Estonian, Latvian, Belarusian, and Lithuanian under 40. Loses its place only in Uzbek and Thai, by one or two lines |
 | ornith-1.5-35b | 65.24 | 68.50 | 15.75 | A local MoE (35B-A3B, Q4_K_M, Strata, no CoT). Khmer, Burmese, Marathi, Nepali, and Malayalam end in a loop on a word or phrase, the five lowest scores, and Azerbaijani gives one of Luc's replies to Camille |
 | inkling-2-mini | 64.95 | 67.25 | 14.11 | A local MoE (26B-A3.4B with looped middle layers, SQ-20, Strata, no CoT). French and Spanish reach high quality, but 22 languages fall below 60. Eight languages drop, add, or misassign a line, and in 20 the last line ends in a stray `"`, as if closing a JSON string |
+| qwen4-35b | 63.08 | 63.40 | 12.31 | A local MoE (35B-A3B, Ollama, no CoT). Keeps all 99 lines in all but five languages: Arabic and Malayalam gain lines, Georgian loses two, and Marathi and Punjabi break down into loops and repeated drafts (30 and 6 lines). Chinese characters are left in about twenty other languages (most in Thai, 22), and Hangul in Japanese |
 | plamo-3-translate-0.8b | 61.06 | 62.40 | 10.86 | No language reaches the practical range (Italian, Vietnamese, Spanish, and Hungarian are its best, 76.5–78.5), and 23 fall below 60, with Burmese skipping a stretch and Telugu, Sinhala, and Gujarati ending in loops |
 | gemma4-12b | 61.96 | 61.95 | 15.94 | Words in other scripts (Chinese, Hangul, Cyrillic, Arabic) break into 27 languages, as in its line-by-line run. Keeps all 99 lines in every language |
 
