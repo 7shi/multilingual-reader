@@ -8,7 +8,7 @@ Target languages: PLaMo 3 Translate's, set in [common.mk](../common.mk), the sam
 
 `make` runs translation, evaluation, aggregation, and the trend column in one batch. Translations go to `tr/`, Jev's evaluations to `jev.jsonl`, scores to `SCORES-jev.txt`, and the trend column to `TREND-jev.jsonl`.
 
-- Translation model: inkling-2-mini-sq-20 (Thinking Machines' Inkling 2 Mini, 26.4B total and 3.4B active per token, MoE whose middle layers run three times per token, Strata's SQ-20 quantization, run with Strata), its context set to 131,072 tokens, more than PLaMo's 32,768 that the whole text and its translation need in one request
+- Translation model: inkling-2-mini-sq-20 (Thinking Machines' Inkling 2 Mini, 26.4B total and 3.4B active per token, MoE whose middle layers run three times per token, Strata's SQ-20 quantization, the number being its approximate required RAM in GB, run with Strata), its context set to 131,072 tokens, more than PLaMo's 32,768 that the whole text and its translation need in one request
 - Evaluation model: jev-1.14.0
 - Trend column: written by qwen3.6 from Jev's scores
 - Settings: the whole text in one request per language (`trtools whole`), no CoT (`--no-think`) and the server's default temperature, as in onde/, the target language's whole column of `../../terms/onde-en.tsv` as the glossary

@@ -18,6 +18,7 @@ PLaMo's languages differ from the corpus's, and the one-request method differs f
 - [qwen3.6-35b](qwen3.6-35b/) (Qwen3.6 35B-A3B UD-Q4_K_XL, MoE, Strata, `trtools whole`; its line-by-line counterpart is [onde/qwen3.6](../onde/qwen3.6/), Q4_K_M on Ollama)
 - [inkling-2-mini](inkling-2-mini/) (Inkling 2 Mini 26B-A3.4B SQ-20, MoE, Strata, `trtools whole`; no line-by-line counterpart in onde/)
 - [qwen4-35b](qwen4-35b/) (Qwen4 35B-A3B, MoE, Ollama, `trtools whole`; no line-by-line counterpart in onde/)
+- [ling-3.2-air](ling-3.2-air/) (Ling 3.2 Air 124B-A5.5B SQ-96, MoE, Strata, `trtools whole`; no line-by-line counterpart in onde/)
 - [gemma4-e2b](gemma4-e2b/) (Gemma 4 E2B, Ollama, `trtools whole`; its line-by-line counterpart is [onde/gemma4-e2b](../onde/gemma4-e2b/))
 - [gemma4-e4b](gemma4-e4b/) (Gemma 4 E4B, Ollama, `trtools whole`; its line-by-line counterpart is [onde/gemma4-e4b](../onde/gemma4-e4b/))
 - [gemma4-12b](gemma4-12b/) (Gemma 4 12B, Ollama, `trtools whole`; its line-by-line counterpart is [onde/gemma4-12b](../onde/gemma4-12b/))
@@ -48,6 +49,7 @@ Mean and standard deviation are computed from each model's `SCORES-jev.txt` by `
 | gemma4-e4b | 72.25 | 73.75 | 13.39 | Keeps all 99 lines in every language. Basque, Latvian, Belarusian, Estonian, and Lithuanian fall below 50 |
 | gemma4-26b | 65.38 | 71.10 | 22.63 | The MoE (QAT build). Leaves 3 languages in another language (Catalan and German in French, Malay copied in English), all scoring 0, and Khmer breaks off at line 20; Japanese, Urdu, and Estonian lose a line or two |
 | gemma4-e2b | 68.12 | 70.40 | 15.36 | A general model given the same request, for reference against PLaMo's small sizes. French and Spanish reach high quality, but 13 languages fall below 60, Basque, Estonian, Latvian, Belarusian, and Lithuanian under 40. Loses its place only in Uzbek and Thai, by one or two lines |
+| ling-3.2-air | 63.04 | 69.75 | 20.28 | A local MoE (124B-A5.5B, Strata, no CoT). Keeps all 99 lines in all but four languages, which loop and stop short: Basque, Armenian, Burmese and Sinhala (7, 12, 4 and 6 lines). Azerbaijani gives one line to the wrong speaker. Cebuano leaves one Chinese word in the text |
 | ornith-1.5-35b | 65.24 | 68.50 | 15.75 | A local MoE (35B-A3B, Q4_K_M, Strata, no CoT). Khmer, Burmese, Marathi, Nepali, and Malayalam end in a loop on a word or phrase, the five lowest scores, and Azerbaijani gives one of Luc's replies to Camille |
 | inkling-2-mini | 64.95 | 67.25 | 14.11 | A local MoE (26B-A3.4B with looped middle layers, SQ-20, Strata, no CoT). French and Spanish reach high quality, but 22 languages fall below 60. Eight languages drop, add, or misassign a line, and in 20 the last line ends in a stray `"`, as if closing a JSON string |
 | qwen4-35b | 63.08 | 63.40 | 12.31 | A local MoE (35B-A3B, Ollama, no CoT). Keeps all 99 lines in all but five languages: Arabic and Malayalam gain lines, Georgian loses two, and Marathi and Punjabi break down into loops and repeated drafts (30 and 6 lines). Chinese characters are left in about twenty other languages (most in Thai, 22), and Hangul in Japanese |
