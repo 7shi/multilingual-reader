@@ -13,6 +13,7 @@ PLaMo's languages differ from the corpus's, and the one-request method differs f
 - [gemini-4-argon](gemini-4-argon/) (a general model, `trtools whole`; no line-by-line counterpart in onde/)
 - [gemini-3.8-flash](gemini-3.8-flash/) (a general model, `trtools whole`; no line-by-line counterpart in onde/)
 - [haiku-5.5](haiku-5.5/) (Claude Haiku 5.5, `trtools whole`; its line-by-line counterpart is [onde/haiku-5.5](../onde/haiku-5.5/))
+- [muse-ember-1.1](muse-ember-1.1/) (Muse Ember 1.1, OpenRouter, `trtools whole`; no line-by-line counterpart in onde/)
 - [qwen3.8-flash-next](qwen3.8-flash-next/) (Qwen3.8-Flash-Next IQ3_S, MoE, Strata, `trtools whole`; its line-by-line counterpart is [onde/qwen3.8-flash-next](../onde/qwen3.8-flash-next/))
 - [ornith-1.5-35b](ornith-1.5-35b/) (Ornith 1.5 35B-A3B Q4_K_M, MoE, Strata, `trtools whole`; no line-by-line counterpart in onde/, which has the 122B-A10B as [onde/ornith-1.5](../onde/ornith-1.5/))
 - [qwen3.6-35b](qwen3.6-35b/) (Qwen3.6 35B-A3B UD-Q4_K_XL, MoE, Strata, `trtools whole`; its line-by-line counterpart is [onde/qwen3.6](../onde/qwen3.6/), Q4_K_M on Ollama)
@@ -37,6 +38,7 @@ Mean and standard deviation are computed from each model's `SCORES-jev.txt` by `
 | --- | ---: | ---: | ---: | --- |
 | gpt-6-luna | 87.48 | 88.30 | 4.16 | A general model given the same request (`trtools whole`), for reference. Keeps all 99 lines in every language; only Telugu, Cebuano, Tagalog, and Gujarati fall below 80 |
 | gpt-6-astra | 87.16 | 87.85 | 4.22 | A second general model from the API, beside gpt-6-luna. Keeps all 99 lines in every language; only Cebuano and Telugu fall below 80 |
+| muse-ember-1.1 | 84.93 | 86.10 | 5.27 | A general model from Meta (through OpenRouter, free tier). Keeps all 99 lines in every language, each with its speaker as in the source; a few English words are left in Hindi, Marathi, Khmer and Burmese |
 | gemini-3.8-flash | 85.15 | 85.50 | 4.97 | A general model from Google's API, beside gemini-4-argon. Khmer breaks off at line 17; the other 51 languages keep all 99 lines |
 | gemini-4-argon | 85.25 | 85.40 | 4.60 | A general model from Google's API. Khmer breaks off at line 16, and Traditional Chinese gives one of Camille's replies to Luc; the other 50 languages keep their lines |
 | haiku-5.5 | 83.62 | 83.80 | 6.38 | A general model from Anthropic's API (through OpenRouter). Keeps all 99 lines in every language; it marks the speaker names in Markdown bold in Arabic, Sinhala, Burmese and Traditional Chinese. On the 45 corpus languages it is 2.2 points above its own line-by-line run in onde/haiku-5.5 (above in 28, p = 0.01), so whole-text translation helps it |
