@@ -16,6 +16,7 @@ PLaMo's languages differ from the corpus's, and the one-request method differs f
 - [muse-ember-1.1](muse-ember-1.1/) (Muse Ember 1.1, OpenRouter, `trtools whole`; no line-by-line counterpart in onde/)
 - [deepseek-v4.1-flash-1214](deepseek-v4.1-flash-1214/) (DeepSeek V4.1 Flash, the 2026-12-14 snapshot, OpenRouter, `trtools whole`; no line-by-line counterpart in onde/, which has the earlier build as [onde/deepseek-v4.1-flash](../onde/deepseek-v4.1-flash/))
 - [mistral-5-nano](mistral-5-nano/) (Mistral 5 Nano 95B-A6.7B, MoE, OpenRouter, `trtools whole`; no line-by-line counterpart in onde/)
+- [mistral-5-flash](mistral-5-flash/) (Mistral 5 Flash 422B-A24B, MoE, OpenRouter, `trtools whole`; no line-by-line counterpart in onde/)
 - [qwen3.8-flash-next](qwen3.8-flash-next/) (Qwen3.8-Flash-Next IQ3_S, MoE, Strata, `trtools whole`; its line-by-line counterpart is [onde/qwen3.8-flash-next](../onde/qwen3.8-flash-next/))
 - [ornith-1.5-35b](ornith-1.5-35b/) (Ornith 1.5 35B-A3B Q4_K_M, MoE, Strata, `trtools whole`; no line-by-line counterpart in onde/, which has the 122B-A10B as [onde/ornith-1.5](../onde/ornith-1.5/))
 - [qwen3.6-35b](qwen3.6-35b/) (Qwen3.6 35B-A3B UD-Q4_K_XL, MoE, Strata, `trtools whole`; its line-by-line counterpart is [onde/qwen3.6](../onde/qwen3.6/), Q4_K_M on Ollama)
@@ -39,6 +40,7 @@ Mean and standard deviation are computed from each model's `SCORES-jev.txt` by `
 | Model | Mean | Median | Stdev | Notes |
 | --- | ---: | ---: | ---: | --- |
 | gpt-6-luna | 87.48 | 88.30 | 4.16 | A general model given the same request (`trtools whole`), for reference. Keeps all 99 lines in every language; only Telugu, Cebuano, Tagalog, and Gujarati fall below 80 |
+| mistral-5-flash | 86.60 | 88.10 | 5.30 | A general model from Mistral AI (a preview, through OpenRouter), beside mistral-5-nano. Keeps all 99 lines in every language, each with its speaker as in the source; a Turkish word is left in Kazakh, and Burmese ends sentences with a stray `စစ်...` in five lines |
 | gpt-6-astra | 87.16 | 87.85 | 4.22 | A second general model from the API, beside gpt-6-luna. Keeps all 99 lines in every language; only Cebuano and Telugu fall below 80 |
 | deepseek-v4.1-flash-1214 | 85.27 | 86.30 | 4.47 | A general model from DeepSeek (the 2026-12-14 snapshot, through OpenRouter). Keeps all 99 lines in every language, each with its speaker as in the source; a line left in English in Russian, and a word in another language or script in Thai (Chinese), Bengali (Arabic script), Persian, Hindi and Khmer. On the 45 corpus languages it is 16.7 points above onde/deepseek-v4.1-flash (above in all 45, p < 0.001), whose speaker labels drop out in every language; that run used the earlier build, so the method and the build are not separated |
 | muse-ember-1.1 | 84.93 | 86.10 | 5.27 | A general model from Meta (through OpenRouter, free tier). Keeps all 99 lines in every language, each with its speaker as in the source; a few English words are left in Hindi, Marathi, Khmer and Burmese |
